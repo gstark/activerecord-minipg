@@ -1,0 +1,25 @@
+# Development and test use minipg: each database is a .pgdb directory
+# in storage/, and the server starts when Rails connects.
+# server: shared (default) leaves the server to stop after 60 idle seconds.
+# server: owned stops it when the Rails process that started it exits.
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+development:
+  <<: *default
+  adapter: minipg
+  database: storage/development.pgdb
+
+test:
+  <<: *default
+  adapter: minipg
+  database: storage/test.pgdb
+  server: owned
+
+production:
+  <<: *default
+  database: demo_production
+  username: demo
+  password: <%= ENV["DEMO_DATABASE_PASSWORD"] %>

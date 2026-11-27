@@ -1,0 +1,12 @@
+/Gemfile.lock
+*.gem
+
+# Demo app
+/demo/config/master.key
+/demo/config/credentials.yml.enc
+/demo/log/*
+/demo/tmp/*
+/demo/storage/*
+!/demo/log/.keep
+!/demo/tmp/.keep
+!/demo/storage/.keep
